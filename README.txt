@@ -1,23 +1,18 @@
-DŮM, KTERÝ NESTÁL – verze 2.0 (24. 12. 2026)
+DŮM, KTERÝ NESTÁL – verze 3.0 (25. 12. 2026)
 
-Jak to dát na GitHub Pages
-1. Na github.com si založ nový veřejný repozitář, třeba "dum".
-2. Add file > Upload files: nahraj všechny soubory z této složky
-   (index.html, three.min.js, kun.bin, kun_hlas.mp3). Commit.
-3. Settings > Pages > Source: "Deploy from a branch", branch "main", složka "/ (root)". Save.
-4. Po minutě až dvou bude hra na adrese https://TVOJE-JMENO.github.io/dum/
+Nahrání na GitHub Pages
+1. V repozitáři: Add file > Upload files. Nahraj všechny soubory z této složky, stejné názvy se přepíšou. Commit.
+2. Starý soubor kun.bin už není potřeba, můžeš ho smazat.
+3. Za minutu až dvě obnov stránku. V Zápisníku dole musí být "Verze 3.0".
 
 Odkazy
-- Pro mámu:      https://TVOJE-JMENO.github.io/dum/
-- Pro zkoušení:  https://TVOJE-JMENO.github.io/dum/#test
-  (v Zápisníku se objeví "Zapnout zkoušení": odemkne všechny stránky,
-  vyplní řešení a u koně dovolí přeskočit. Na mámině telefonu ho vypni
-  a dej "Začít od začátku".)
+- Pro mámu:     https://xmaceska.github.io/dum-ktery-nest-l/
+- Pro zkoušení: https://xmaceska.github.io/dum-ktery-nest-l/#test
+  (Zápisník > Zapnout zkoušení: odemkne stránky a vyplní řešení)
 
-Kamera pro koně funguje jen přes https (GitHub Pages ho má), ne při otevření souboru z disku.
-Postup hry se ukládá v telefonu, na kterém se hraje.
+K tisku (zvlášť): Vyloha_A5_plan_v3.0.pdf, Karta_Vojta_A6_v3.0.pdf. Starší verze nepoužívej, šifry se změnily.
 
-Změny ve verzi 2.0
-- Nová trasa: Staroměstské nám. > sv. Jakub > U Černé Matky Boží > Karlův most > výloha na Národní > Václavské nám. 17 > Lucerna.
-- Mluvící kůň přes kameru s tvým hlasem a titulky, na konci se obraz otočí vzhůru nohama.
-- Plán do výlohy (A5) a kartička do obálky pro Vojtu (A6) k tisku.
+Změny ve verzi 3.0
+- Trasa: Staroměstské nám. > Karlův most > výloha na Národní > Spálená 43 > Vodičkova 4 a radnice > Václavské nám. 17 > Lucerna.
+- Šifry v průčelích Spálené 43, Vodičkovy 4 a Lucerny podle skutečného zaměření.
+- Kůň se skládá po kouscích, hlavu dostane až v Lucerně. Po klepnutí zůstane viset v prostoru, hýbe hlavou a ocasem.

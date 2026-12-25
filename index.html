@@ -2,7 +2,7 @@
 <html lang="cs"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dům, který nestál</title>
-<meta name="claude:search" content="Česká venkovní šifrovací hra na telefon, procházka Prahou 1 se sedmi zastávkami. Hráč čte zápisník zmizelého zeměměřiče z roku 1896, luští šifry, sbírá písmena a skládá závěrečné heslo; na konci promluví přes kameru 3D kůň. Karmínová obálka s noční řadou domů, v níž jeden chybí. Úniková hra, šifrovačka, městská hra.">
+<meta name="claude:search" content="Česká venkovní šifrovací hra na telefon, procházka Prahou 1 se sedmi zastávkami. Hráč čte zápisník zmizelého zeměměřiče z roku 1896, luští šifry, sbírá písmena a skládá závěrečné heslo; porovnává výkresy se skutečnými průčelími domů a skládá 3D koně, který na konci promluví přes kameru. Karmínová obálka s noční řadou domů, v níž jeden chybí. Úniková hra, šifrovačka, městská hra.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;0,800;1,400&family=Caveat:wght@600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbf1f2,#1c0a11);--ink:light-dark(#2a0d18,#f8e6ea);--soft:light-dark(#f2d6db,#371522);--red:light-dark(#a5142f,#ff8d9c);--blue:light-dark(#1d3f9e,#a9c1ff);--wine:#7a0f2a}
@@ -37,7 +37,7 @@ input{font:700 1.2rem Alegreya,serif;width:100%;min-height:52px;padding:8px 14px
 <g fill="#7a0f2a"><path d="M218 200h18v30h-18zM188 250h20v30h-20zM246 250h20v30h-20zM530 214h18v30h-18zM500 264h18v30h-18zM530 264h18v30h-18zM628 244h18v30h-18zM656 244h18v30h-18z"/></g>
 <path d="M310 322V192l64-62 64 62v130M345 322v-54q29-30 58 0v54M338 206h22v32h-22zM388 206h22v32h-22z" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="9 8"/>
 </svg>
-<div class="go"><button id="start">Otevřít zápisník</button><p class="s">Prolog vyluštíš doma. Pak tě čeká asi 3 km procházky se sedmi zastávkami a konec v teple. Čas se neměří.</p></div>
+<div class="go"><button id="start">Otevřít zápisník</button><p class="s">Prolog vyluštíš doma. Pak tě čeká asi 3,5 km procházky se sedmi zastávkami a konec v teple. Čas se neměří.</p></div>
 </section>
 <style>
 #bar{position:sticky;top:0;z-index:5;background:var(--wine);color:#fff;display:flex;align-items:center;gap:8px;padding:6px 14px}
@@ -51,6 +51,12 @@ svg .l{stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;strok
 #msg{min-height:1.6em;color:var(--red);font-weight:700;margin:.5em 0}
 .stamp{display:flex;align-items:center;gap:18px;background:var(--wine);color:#fff;border-radius:8px;padding:14px 20px;margin:20px 0}.stamp strong{font-size:3.6rem;line-height:1}
 .small{font-size:.88rem}.plan{display:block;width:100%;height:auto;color:var(--red)}
+.grid5{display:grid;grid-template-columns:repeat(6,44px);gap:4px;justify-content:center;margin:12px 0;text-align:center;font-weight:700;font-size:1.15rem}.grid5 span{background:var(--bg);border-radius:4px;padding:6px 0}.grid5 b{color:var(--red);padding:6px 0}
+.yt{position:relative;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;margin:10px 0;background:#000}
+.fas{display:block;width:100%;height:auto;border-radius:8px;background:#fbf4ea;margin:14px 0 6px}.box ol{padding-left:1.4em}.box li{margin:.5em 0}
+.lt{opacity:0;animation:lt 7s infinite}@keyframes lt{0%,24%{opacity:1}28%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.night .lt{animation:lt 7s infinite!important}}
+.horse{position:relative;height:min(76vw,360px);border-radius:8px;background:radial-gradient(circle at 50% 35%,#7a2a3e,#1d0710 75%);margin:16px 0 6px;overflow:hidden;touch-action:pan-y;cursor:grab}.horse canvas{position:absolute;inset:0;width:100%;height:100%}.horse span{position:absolute;left:14px;top:10px;color:#fff;font-weight:700}
 .let{display:flex;flex-wrap:wrap;gap:8px}.let span{background:var(--soft);border-radius:6px;padding:6px 12px;text-align:center;font-size:.85rem}.let b{display:block;font-size:1.7rem;line-height:1.1}
 .list button{width:100%;justify-content:flex-start;margin-top:8px;text-align:left}
 .tele{background:var(--wine);color:#fff;border-radius:8px;padding:24px 22px;font-size:1.2rem}.tele h2{margin-bottom:.5em}
@@ -60,7 +66,7 @@ a{color:var(--red)}
 <main id="app" hidden aria-live="polite"></main>
 <style>
 #ar{position:fixed;inset:0;z-index:50;background:#140509;color:#fff;overflow:hidden}
-#ar video,#stage,#gl{position:absolute;inset:0;width:100%;height:100%}#ar video{object-fit:cover;transition:opacity .9s}
+#ar video,#stage{position:absolute;inset:0;width:100%;height:100%}#ar video{object-fit:cover;transition:opacity .9s}
 #stage{transition:transform 1.4s ease-in-out}#ar.flip #stage{transform:rotate(180deg)}#ar.flip video{opacity:0}
 #ar.nocam{background:radial-gradient(circle at 50% 30%,#5c1a2c,#140509 70%)}
 #sub{position:absolute;left:16px;right:16px;bottom:calc(110px + env(safe-area-inset-bottom,0px));text-align:center;font:700 1.15rem/1.35 Alegreya,serif;text-shadow:0 2px 6px #000,0 0 2px #000;min-height:3em}
@@ -71,7 +77,7 @@ a{color:var(--red)}
 #arEnd p{margin:.3em 0}#arEnd strong{display:block;font-size:3rem;line-height:1}#arEnd button{background:#fff;color:#5c0b20;margin-top:12px}
 #ar.flip #sub,#ar.flip #arGo,#ar.flip #arTop{opacity:0;pointer-events:none;transition:opacity .4s}
 </style>
-<div id="ar" hidden><video id="cam" playsinline muted autoplay></video><div id="stage"><canvas id="gl"></canvas><div id="arEnd" hidden><p>Poslední písmeno</p><strong>E</strong><p>a délka <b>19 sáhů</b></p><button id="arDone">Otočila jsem. Hotovo</button></div></div><div id="arTop"><span id="arMsg">Namiř telefon na koně u stropu.</span><button id="arX">Zavřít</button></div><p id="sub" aria-live="polite"></p><button id="arGo" hidden>Klepni, ať promluví</button></div>
+<div id="ar" hidden><video id="cam" playsinline muted autoplay></video><div id="stage"><div id="arEnd" hidden><p>Poslední písmeno</p><strong>E</strong><p>a délka <b>19 sáhů</b></p><button id="arDone">Otočila jsem. Hotovo</button></div></div><div id="arTop"><span id="arMsg">Namiř telefon na koně u stropu.</span><button id="arX">Zavřít</button></div><p id="sub" aria-live="polite"></p><button id="arGo" hidden>Klepni, ať promluví</button></div>
 <script>
 {
 const $=i=>document.getElementById(i),root=document.documentElement;
@@ -87,6 +93,10 @@ const clock=h=>{const[x,y]=pt(h,24,42);return`<svg width="84" height="84" viewBo
 /* ---------- obsah hry ---------- */
 /* ---------- nastavení: přesné místo výlohy ---------- */
 const VYLOHA='Národní třída',VYLOHA_MAPA='Národní třída, Praha 1',VYLOHA_KDE='';
+const GRID=()=>{const L='ABCDEFGHIKLMNOPQRSTUVWXYZ';let h='<b></b>'+[1,2,3,4,5].map(n=>`<b>${n}</b>`).join('');for(let r=0;r<5;r++){h+=`<b>${'ABCDE'[r]}</b>`+[...L.slice(r*5,r*5+5)].map(c=>`<span>${c}</span>`).join('')}return h};
+const FAS=(n,w,h,t)=>`<img class="fas" src="${n}.svg" width="${w}" height="${h}" alt="${t}"><p class="small">Výkres si můžeš přiblížit dvěma prsty.</p>`;
+const LX=[[672,782],[828,1026],[1071,1268],[1315,1425]],LY=[[532,665],[770,903],[1008,1143],[1247,1382]],LT=[['1001','1110','1110','1001'],['1001','1001','1001','1111'],['1001','1101','1011','1001']];
+const LIGHT=()=>`<svg class="fas night" viewBox="380 0 1340 1520" role="img" aria-label="Noční průčelí Lucerny, ve kterém se rozsvěcují okna"><image href="lucerna.svg" width="2208" height="1936"/><rect width="2208" height="1936" fill="#14071c" opacity=".82"/>${LT.map((L,n)=>`<g class="lt" style="animation-delay:${n*2}s">${L.map((R,y)=>[...R].map((c,x)=>+c?`<rect x="${LX[x][0]-14}" y="${LY[y][0]-14}" width="${LX[x][1]-LX[x][0]+28}" height="${LY[y][1]-LY[y][0]+28}" rx="10" fill="#ffd36b"/><path d="M${(LX[x][0]+LX[x][1])/2} ${LY[y][0]-14}V${LY[y][1]+14}M${LX[x][0]-14} ${LY[y][0]+30}H${LX[x][1]+14}" stroke="#7a4a12" stroke-width="7"/>`:'').join('')).join('')}</g>`).join('')}</svg>`;
 const AB='<p class="small">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</p>';
 const S=[
 {n:'Prolog',t:'Dopis pro nálezkyni',place:'doma, u stolu',
@@ -106,68 +116,76 @@ const S=[
  task:`<h3>Šifra v dlažbě</h3><p>Najdi <strong>český</strong> nápis u poledníku. První číslo je slovo, druhé písmeno v něm:</p><p class="code">6·7 &nbsp; 6·8 &nbsp; 7·2 &nbsp; 7·5</p><p>Co tu ukazovalo čas?</p>`,
  a:'STIN',show:'STÍN',L:'E',m:47,
  h:['Počítej i jednopísmenné slovo. Slova čti od začátku nápisu.','Nápis zní: „Poledník, podle něhož byl v minulosti řízen pražský čas.“ Šesté slovo je MINULOSTI, sedmé ŘÍZEN.','Řešení je STÍN.'],
- after:`<p>Pod dlažební kostkou nic není. Ale na okraji stránky je drobný výpočet: písmeno a délka. Vrána měl pravdu, zprávu opravdu rozdělil.</p>`,
+ after:`<p>Pod dlažební kostkou nic není. Ale na okraji stránky je drobný výpočet: písmeno a délka. Vrána měl pravdu, zprávu opravdu rozdělil.</p><p class="redpen">Kdo kreslí domy, které nejsou, brzy nebude ani on.</p><p>A ještě něco. Na rub stránky se obtiskl kus jakési sochy. Dá se natočit prstem.</p>`,
  fact:'Sloup z roku 1650 sloužil i jako ukazatel poledne. V roce 1918 byl stržen, dnešní je replika z roku 2020.'},
-{n:'2. zastávka',t:'Pravidla pravdy',song:'Policy of Truth',place:'Bazilika sv. Jakuba, Malá Štupartská',map:'Malá Štupartská 6, Praha 1',xy:[14.4250,50.0883],
- way:`<p>Projdi kolem Týnského chrámu a přes Ungelt do <strong>Malé Štupartské</strong> ke kostelu <strong>sv. Jakuba</strong>.</p><p class="small">Šifra jde vyluštit i venku. Je-li otevřeno, nahlédni dovnitř a podívej se vzhůru poblízku vchodu.</p>`,
- story:`<p class="old">Vypráví se tu o zloději, který se nechal v kostele zavřít přes noc. Sáhl po darech na soše Panny Marie a socha ho chytila za ruku. Nepustila. Ráno mu ji museli useknout.</p><p class="old">Dnes za mnou přišel pán z úřadu. Chtěl vědět, kdo v tom domě bydlí. Řekl jsem pravdu: zatím nikdo.</p><p class="redpen">Kdo bere, co mu nepatří, o ruku přijde.</p>`,
- task:`<h3>Zlodějova šifra</h3><p class="code">QNYTXY</p><p>„Spočítej prsty na tom, o co zloděj přišel. O tolik písmen se v abecedě vrať.“</p>${AB}<p>Co zloděj nakonec pocítil?</p>`,
- a:'LITOST',show:'LÍTOST',L:'H',m:71,
- h:['Přišel o jednu ruku. Kolik je na ní prstů?','Vrať se o pět písmen. Z Q se stane L, z N se stane I.','Řešení je LÍTOST.'],
- after:`<p>Podle pověsti zloděj svého činu litoval a vstoupil do zdejšího kláštera. Vrána si k tomu připsal: <em>„Já lituji jen domů, které jsem nestihl.“</em></p>`,
- fact:'Zčernalá ruka v kostele opravdu visí. Příběh o soše je pověst.'},
-{n:'3. zastávka',t:'Černá slavnost',song:'Black Celebration',place:'Dům U Černé Matky Boží, Celetná 34',map:'Celetná 34, Praha 1',xy:[14.42528,50.08705],
- way:`<p>Je to jen pár minut. Dojdi do <strong>Celetné</strong> na roh s <strong>Ovocným trhem</strong> a hledej tmavou postavu za zlatou mříží.</p>`,
- story:`<p>Tahle stránka je celá modrá. Vrána ten dům znát nemohl, postavili ho až šestnáct let po jeho dopise.</p><p class="pen">V zápisníku je na tomhle rohu starý dům. Madonu z něj sundali, dům zbourali, postavili nový a ji na něj zase vrátili. Takže to jde! Něco může zmizet a přitom zůstat.</p><p class="pen">Celá v černém za mříží. Přesně jako my v březnu před halou. Já tedy zůstala venku, ale i přes zeď to stálo za to.</p>`,
- task:()=>`<h3>Šifra z hran a úhlů</h3><div class="fig" role="img" aria-label="Sedm šifrovacích znaků">${[...'KRYSTAL'].map(pig).join('')}</div><p>Klíč jsem opsala, ale tři znaky rozpila káva. Doplníš je podle ostatních?</p><div class="key">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(c=>`<div>${'KST'.includes(c)?'<svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="currentColor" opacity=".25"/></svg>':pig(c)}<br>${c}</div>`).join('')}</div><p>Co ti ten dům připomíná?</p>`,
- a:'KRYSTAL',show:'KRYSTAL',L:'D',m:12,
- h:['Rozdíl mezi A a J je jen tečka. Stejně tak mezi B a K.','S, T, U, V mají stejné tvary jako W, X, Y, Z, jen bez tečky. Začíná to na KRY…','Řešení je KRYSTAL.'],
- after:`<p>Podívej se na okna, portál a římsy. Skoro nic tu není rovné, všechno se láme jako broušený kámen.</p><p class="pen">Už vím, že nehledám dům. Hledám, co do něj schoval.</p>`,
- fact:'Dům navrhl Josef Gočár a otevřen byl v roce 1912. Na nároží je kopie sošky ze 17. století, která zdobila už předchozí dům.'},
-{n:'4. zastávka',t:'Už mě nezklam',song:'Never Let Me Down Again',place:'Křižovnické náměstí u Karlova mostu',map:'Křižovnické náměstí, Praha 1',xy:[14.4137,50.0863],
- way:`<p>Z Celetné se vrať na Staroměstské náměstí a <strong>Karlovou ulicí</strong> zamiř k řece na <strong>Křižovnické náměstí</strong>, k začátku Karlova mostu.</p><p>Úkol navíc: v nábřežní zdi pod mostem hledej kamennou vousatou hlavu. Říká se jí <strong>Bradáč</strong> a kdysi ukazoval Pražanům, jak vysoko stoupá voda.</p>`,
+{n:'2. zastávka',t:'Už mě nezklam',song:'Never Let Me Down Again',place:'Křižovnické náměstí u Karlova mostu',map:'Křižovnické náměstí, Praha 1',xy:[14.4137,50.0863],
+ way:`<p>Ze Staroměstského náměstí jdi kolem orloje a <strong>Karlovou ulicí</strong> zamiř k řece na <strong>Křižovnické náměstí</strong>, k začátku Karlova mostu.</p><p>Úkol navíc: v nábřežní zdi pod mostem hledej kamennou vousatou hlavu. Říká se jí <strong>Bradáč</strong> a kdysi ukazoval Pražanům, jak vysoko stoupá voda.</p>`,
  story:`<p class="old">Most drží, protože mu dobře zvolili začátek. Kronikář zapsal den. O hodině se dodnes dohadují, ale čísla jsou tak krásná, že bych jim rád věřil.</p><p class="pen">Všimla jsem si něčeho divného. Srovnej jeho červené písmo s černým. Stejné háčky. Stejné K. <u>Ty výhrůžky si psal sám!</u></p>`,
  task:`<h3>Číslo, které jde tam a zpátky</h3><p>„Základní kámen položili, když čísla stoupala k vrcholu a zase sestupovala. Začni jedničkou, sudých si nevšímej, na vrcholu se otoč.“</p><p>Napiš všech devět číslic:</p><p class="code">_ _ _ _ _ _ _ _ _</p>`,
  a:'135797531',show:'1 3 5 7 9 7 5 3 1',num:1,L:'P',m:33,
  h:['Rok položení kamene je 1357. Co přijde potom?','1, 3, 5, 7, 9 a pak stejnou cestou zpátky.','Řešení je 135797531.'],
  after:`<p>Rok 1357, 9. den 7. měsíce, 5 hodin 31 minut. Číslo, které se čte stejně z obou stran.</p><p>A teď to chápeš: Vrána si vymyslel pronásledovatele, aby zápisník vypadal nebezpečně. Aby ho nikdo nevyhodil. <em>„Nudný sešit skončí v kamnech. Tajný si lidé schovají.“</em></p>`,
  fact:'Datum 9. července 1357 uvádí kronikář Beneš Krabice z Weitmile. Přesná hodina 5:31 patří k tradici, která se k mostu váže.'},
-{n:'5. zastávka',t:'Zvláštní láska',song:'Strangelove',place:VYLOHA,map:VYLOHA_MAPA,xy:[14.4180,50.0818],
- way:`<p>Sejdi po nábřeží k <strong>Národnímu divadlu</strong> a dál po <strong>Národní třídě</strong>. Hledej výlohu, ve které visí malý zaměřovací plán domu s nápisem <strong>Pro nálezkyni</strong>.${VYLOHA_KDE?' '+VYLOHA_KDE:''}</p>`,
+{n:'3. zastávka',t:'Zvláštní láska',song:'Strangelove',place:VYLOHA,map:VYLOHA_MAPA,xy:[14.4165,50.0816],
+ way:`<p>Jdi po nábřeží k <strong>Národnímu divadlu</strong> a dál po <strong>Národní třídě</strong>. Hledej výlohu, ve které visí malý zaměřovací plán domu s nápisem <strong>Pro nálezkyni</strong>.${VYLOHA_KDE?' '+VYLOHA_KDE:''}</p>`,
  story:`<p class="old">Kopii plánu jsem dal tam, kde ji uvidí každý a nikdo ji nepochopí. Do výlohy. Lidé se dívají na klobouky a rukavice a můj dům visí hned vedle.</p><p class="pen">Výlohu jsem našla. Plán v ní ale nebyl. Visí tam teď? Pak ho tam pro tebe pověsil někdo jiný.</p>`,
- task:`<h3>Plán domu, který nestál</h3><p>Na plánu jsou kóty v sázích. Vrána si k nim poznamenal: <em>„Jeden sáh je první písmeno.“</em></p>${AB}<p>Spodní řada kót ukazuje kam, boční za kým. Číslo nad dveřmi už znáš.</p><p>Za kým máš jít?</p>`,
- a:'VLACH',show:'VLACH',L:'C',m:58,
- h:['Každé číslo převeď na písmeno: 1 je A, 2 je B…','Spodní kóty dávají VÁCLAVÁK, boční začínají 22 a 12, tedy V a L.','Řešení je VLACH. Jdi na Václavské náměstí 17.'],
- after:`<p>Václavák, dům číslo 17, pan Vlach. Na recepci řekni: <strong>„Jdu si pro zásilku pana Vrány. Zavolejte prosím doručovatele Vlacha.“</strong></p><p>Za plánem je přilepený ústřižek z telegrafního úřadu: <em>„Depeše podána. Adresátka nenalezena.“</em></p><p class="pen">On někomu poslal zprávu. A nikdy nedošla!</p>`,
- fact:'Národní třída se za Vrány jmenovala Ferdinandova a jezdila po ní koňka.'},
-{n:'6. zastávka',t:'Osobní spasitel',song:'Personal Jesus',place:'Václavské náměstí 17',map:'Václavské náměstí 17, Praha 1',xy:[14.4237,50.0830],
- way:`<p>Dojdi po Národní a ulicí <strong>28. října</strong> na <strong>Václavské náměstí</strong>. Hledej dům číslo <strong>17</strong> a zajdi na recepci.</p><p>Řekni: <strong>„Jdu si pro zásilku pana Vrány. Zavolejte prosím doručovatele Vlacha.“</strong></p>`,
- story:`<p class="old">Depeši jsem nakonec svěřil doručovateli Vlachovi. Je to poctivý člověk. Slíbil mi, že kdyby adresátka nepřišla, předá zásilku synovi a ten zase svému synovi. Doručovatelé neztrácejí zprávy. Jen někdy dlouho čekají.</p><p class="pen">Došla jsem až ke dveřím. Pak jsem si řekla, že na mě nečeká, a nezazvonila jsem. Tak zazvoň ty.</p>`,
- task:`<h3>Co ti doručovatel dal?</h3><p>Otevři obálku. Je v ní kartička se vzkazem a s řadou čísel. Prsten si nech na ruce, budeš ho ještě potřebovat.</p><p>Kam tě vzkaz posílá?</p>`,
+ task:`<h3>Plán domu, který nestál</h3><p>Na plánu jsou kóty v sázích. Vrána si k nim poznamenal: <em>„Jeden sáh je první písmeno.“</em></p>${AB}<p>Spodní řada kót říká, kam máš jít. Boční řada shora dolů říká, na co se tam dívat. Číslo domu visí nad dveřmi.</p><p>Do které ulice tě plán posílá?</p>`,
+ a:['SPALENA','SPALENA43'],show:'SPÁLENÁ 43',L:'C',m:58,
+ near:{OKNA:'To je boční řada, ta se ti bude hodit až na místě. Ulici ukazují spodní kóty.'},
+ h:['Každé číslo převeď na písmeno: 1 je A, 2 je B…','Spodní kóty začínají 19 a 16, tedy S a P. Boční dávají slovo OKNA.','Řešení je SPÁLENÁ. Nad dveřmi je číslo 43.'],
+ after:`<p>Spálená ulice, dům číslo 43. A máš se dívat na okna.</p><p>Za plánem je přilepený ústřižek z telegrafního úřadu: <em>„Depeše podána. Adresátka nenalezena.“</em></p><p class="pen">On někomu poslal zprávu. A nikdy nedošla!</p>`,
+ fact:'Národní třída se za Vrány jmenovala Ferdinandova.'},
+{n:'4. zastávka',t:'Pravidla pravdy',song:'Policy of Truth',place:'Spálená 43',map:'Spálená 43, Praha 1',xy:[14.4197,50.0808],
+ way:`<p>Z Národní odboč do <strong>Spálené ulice</strong> a dojdi k domu číslo <strong>43</strong>. Přejdi na protější chodník, ať vidíš celé průčelí.</p>`,
+ story:`<p class="old">Dobrý výkres nelže. Proto mi ho každý uvěří, i když do něj tu a tam přikreslím něco, co na domě není. Stačí jedna malá lež v každém patře. Úředník se podívá na papír. Na dům se nepodívá nikdy.</p><p class="pen">Stála jsem tu půl hodiny s hlavou vzhůru a lidi do mě vráželi. Ale pak jsem to uviděla!</p>`,
+ task:`<h3>Kde výkres lže</h3><p>Porovnej výkres se skutečným domem. V každém patře se liší jediná věc a jen u některých oken. Sesbírej písmena z oken, která na domě <strong>vypadají jinak</strong> než na papíře.</p>${FAS('spalena43',786,921,'Výkres průčelí Spálená 43 s písmeny v oknech')}<p>Čti jako stavitel: od prvního patra nahoru, v každém patře zleva doprava.</p><p>Kam teď?</p>`,
+ a:'RADNICE',show:'RADNICE',L:'H',m:71,
+ near:{KOSTELIK:'To jsou okna, která na výkrese sedí. Vrána ale lhal v těch ostatních.',KOSTEL:'To jsou okna, která na výkrese sedí. Vrána ale lhal v těch ostatních.',CENIRAD:'Písmena máš dobře. Jen čti od prvního patra nahoru.',ECINDAR:'Písmena máš dobře. Čti od prvního patra nahoru a zleva doprava.'},
+ h:['V prvním patře sleduj, jestli jsou okna nahoře rovná, nebo oblouková. Ve druhém stříšky nad okny. Ve třetím balkonky.','Skutečný dům má všechna okna rovná, nad druhým patrem jen rovné římsy a žádné balkonky. První tři písmena jsou R, A, D.','Řešení je RADNICE.'],
+ after:`<p>Radnice, ale ne ta s orlojem. Na konci Spálené je <strong>Karlovo náměstí</strong> a na jeho rohu radnice Nového Města. Odtamtud kdysi lidé odcházeli oknem.</p><p class="pen">Sedm lží na jednom domě. A všechny dohromady řeknou pravdu.</p>`,
+ fact:'Výkres je skutečný. Průčelí zaměřil v roce 2025 někdo, koho dobře znáš. Jen těch sedm oken by mu nikdo neschválil.'},
+{n:'5. zastávka',t:'Otázka času',song:'A Question of Time',place:'Vodičkova 4, naproti Novoměstské radnici',map:'Vodičkova 4, Praha 1',xy:[14.4217,50.0785],
+ way:`<p>Dojdi Spálenou na <strong>Karlovo náměstí</strong> k <strong>Novoměstské radnici</strong> s vysokou věží a zahni za ní do <strong>Vodičkovy ulice</strong>. Naproti radnici stojí dům číslo <strong>4</strong>.</p>`,
+ story:`<p class="old">Naproti v radnici se jednou lidé rozhodli, že konšelé už mluvili dost, a vyhodili je z oken. Psal se rok <strong>1419</strong> a byla z toho válka.</p><p class="old">Já okna jen počítám. Začal jsem od střechy a do přízemí jsem se nedostal. Zase stál za rohem ten pán.</p><p class="pen">Jaký pán? Vždyť si ho vymyslel. Nebo se bál doopravdy?</p>`,
+ task:`<h3>Dům bez přízemí</h3><p>Na výkrese chybí přízemí. Doplň si ho očima podle skutečného domu. Vránovy poznámky pak vedou vždy k jednomu oknu a jednomu písmenu:</p>${FAS('vodickova4',783,1164,'Výkres průčelí Vodičkova 4 bez přízemí, s písmeny v oknech')}<ol><li>Postav se před <strong>dveře</strong> do domu. Vylez o dvě patra výš.</li><li>Najdi <strong>vrata s mříží</strong>. Hned nad nimi, první patro.</li><li>Mezi dveřmi a vraty je jeden výklad. Nad ním až pod samou střechu.</li><li>Na opačný konec, co nejdál od vrat. Třetí patro.</li><li>Vedle dveří, na opačnou stranu než vrata. První patro.</li></ol><p>To je jméno. A číslo jeho domu? <em>Sečti číslice roku, kdy naproti létali konšelé. Přidej každé dveře a vrata, kterými se dá vejít sem.</em></p><p>Napiš jméno i číslo.</p>`,
+ a:['VLACH17','17VLACH'],show:'VLACH 17',L:'D',m:12,
+ near:{VLACH:'Jméno sedí! Teď ještě číslo domu.','17':'Číslo sedí! Teď ještě jméno.',VLACH15:'Skoro. Ještě přičti dveře a vrata do domu.',VLACH1419:'Jméno sedí. Číslice roku ale sečti a přidej dveře a vrata.'},
+ h:['Patra počítej od země: přízemí, první, druhé, třetí a malá okénka pod střechou. Dveře jsou uprostřed, vrata na kraji.','První písmeno je V, druhé L. Číslo: 1 + 4 + 1 + 9 je 15 a k tomu jedny dveře a jedna vrata.','Řešení je VLACH 17.'],
+ after:`<p><strong>Václavské náměstí 17</strong>, pan Vlach. Vodičkovou je to kousek.</p><p>Na recepci řekni: <strong>„Jdu si pro zásilku pana Vrány. Zavolejte prosím doručovatele Vlacha.“</strong></p><p class="pen">Vlach! To jméno je i na tom telegrafním ústřižku. Doručovatel.</p>`,
+ fact:'První pražská defenestrace se stala 30. července 1419 a začaly po ní husitské války. Křídlo radnice do Vodičkovy ulice pochází z doby kolem roku 1377. A výkres domu číslo 4 kreslila stejná ruka jako ten ve Spálené.'},
+{n:'6. zastávka',t:'Osobní spasitel',song:'Personal Jesus',place:'Václavské náměstí 17',map:'Václavské náměstí 17, Praha 1',xy:[14.4259,50.0829],
+ way:`<p>Jdi <strong>Vodičkovou ulicí</strong> až na <strong>Václavské náměstí</strong>. Hledej dům číslo <strong>17</strong> a zajdi na recepci.</p><p>Řekni: <strong>„Jdu si pro zásilku pana Vrány. Zavolejte prosím doručovatele Vlacha.“</strong></p>`,
+ story:`<p class="old">Depeši jsem nakonec svěřil doručovateli Vlachovi. Je to poctivý člověk. Slíbil mi, že kdyby adresátka nepřišla, předá zásilku synovi a ten zase svému synovi. Doručovatelé neztrácejí zprávy. Jen někdy dlouho čekají.</p><p class="pen">Došla jsem až ke dveřím. Pak mi došlo, že ta zásilka není pro mě, a nezazvonila jsem. Tak zazvoň ty.</p>`,
+ task:`<h3>Dům beze jména</h3><p>Otevři obálku. Na kartičce je dům, kterému někdo vymazal jméno, a pod ním řada souřadnic. Mřížka k nim patří sem:</p><div class="grid5">${GRID()}</div><p class="small">J v mřížce chybí, píše se jako I.</p><p>To, co ti doručovatel dal, si nech po ruce. Brzy s tím zaplatíš.</p><p>Jak se ten dům jmenuje?</p>`,
  a:'LUCERNA',show:'LUCERNA',L:'E',m:96,
- h:['Ta čísla jsou tlačítka na telefonu. Na tlačítku 2 jsou písmena A, B, C.','Kolikrát se číslo opakuje, tolikáté písmeno z tlačítka vezmi. 555 je L, 88 je U.','Řešení je LUCERNA.'],
- after:`<p>Lucerna. Pod ní se peče, nad ní se visí. Prsten utrať za něco dobrého a pak se dívej nahoru.</p><p class="pen">Tohle už jsem nevěděla. Dál vede jiná ruka.</p>`,
- fact:'Doručovatel je skutečný, ale jmenuje se jinak, než si Vrána myslel. Na jméně ale vůbec nezáleží.'},
-{n:'7. zastávka',t:'Všechno se počítá',song:'Everything Counts',place:'Palác Lucerna',map:'Palác Lucerna, Vodičkova 36, Praha 1',xy:[14.4250,50.0812],ar:1,
- way:`<p>Z Václavského náměstí vejdi do pasáže <strong>paláce Lucerna</strong>. V <strong>Artic Bakehouse</strong> si za prsten kup, na co máš chuť, a najdi si místo.</p><p>Pak se rozhlédni. U stropu pasáže, blízko vchodu z Vodičkovy ulice, visí jezdec, který sedí obráceně.</p>`,
- story:`<p>Tuhle stránku nenapsal Vrána ani modrá pisatelka. Je psaná obyčejnou propiskou a docela nedávno.</p><p class="old">Lucernu Vrána znát nemohl, stavět se začala až po jeho době. Ale jedno by se mu tu líbilo: svatý Václav sedí na koni, který visí hlavou dolů. Svět vzhůru nohama, přesně jako jeho dům, který nestál.</p><p>Prý ti ten kůň chce něco říct.</p>`,
- task:`<h3>Namiř telefon na koně</h3><p>Zapni kameru a namiř ji ke stropu na koně. Až se objeví, klepni, ať promluví. Zvuk si dej nahlas, nebo si vezmi sluchátka.</p><button data-do="ar">Zapnout kameru</button><p class="small">Kdyby kamera nešla, kůň přijde i tak, jen na tmavém pozadí.</p>`,
+ h:['Je to jako hra na lodě: písmeno je řádek, číslo je sloupec.','C1 je řádek C a první sloupec, tedy L. D5 je U.','Řešení je LUCERNA.'],
+ after:`<p>Lucerna. Před chvílí jsi kolem ní šla. Podívala ses nahoru?</p><p class="pen">Tady moje poznámky končí. Dál vede jiná ruka.</p>`,
+ fact:'Doručovatel Vlach je skutečný. Zásilku ale nehlídal sto třicet let, jen pár dní.'},
+{n:'7. zastávka',t:'Všechno se počítá',song:'Everything Counts',place:'Palác Lucerna, Vodičkova 36',map:'Vodičkova 36, Praha 1',xy:[14.4252,50.0812],ar:1,
+ way:`<p>Vrať se do <strong>Vodičkovy ulice</strong> k číslu <strong>36</strong>. Ještě nechoď dovnitř. Přejdi na protější chodník a zvedni hlavu.</p>`,
+ story:`<p>Tuhle stránku nenapsal Vrána ani modrá pisatelka. Je psaná obyčejnou propiskou a docela nedávno.</p><p class="old">Lucernu Vrána znát nemohl, stavět se začala až po jeho době. Líbila by se mu. Dům, který má svoje jméno napsané na střeše, aby ho nikdo nemohl vymazat.</p>`,
+ steps:[{t:()=>`<h3>Zhasnutá lucerna</h3><p>Na výkrese chybí jedno slovo. Nad průchodem do domu má být napsáno celé.</p>${FAS('lucerna',2208,1936,'Výkres průčelí Lucerny do Vodičkovy ulice, nad průchodem chybí slovo')}<p class="small">Detail nad průchodem:</p><svg class="fas" viewBox="1470 1600 280 80" aria-hidden="true"><image href="lucerna.svg" width="2208" height="1936"/></svg><p>Které slovo chybí?</p>`,a:'PASAZ',show:'PASÁŽ',near:{LUCERNA:'To už tam je. Chybí slovo před ním.'},h:['Najdi průchod dovnitř domu, je vpravo od středu. Nápis je hned nad ním.','Má pět písmen a znamená krytý průchod mezi ulicemi.','Řešení je PASÁŽ.']},
+ {t:()=>`<h3>Lucerna se rozsvítila</h3><p>Správné slovo rozsvítilo okna. Svítí ale divně, pokaždé jinak. Ustup o krok a mhouři oči.</p>${LIGHT()}<p>Co je v oknech napsáno?</p>`,a:'KUN',show:'KŮŇ',h:['Jsou to tři písmena za sebou. Háčky a kroužky okna neumí.','První písmeno je K, poslední N.','Řešení je KŮŇ.']}],
+ task:()=>`<h3>Najdi ho</h3><p>Teď dovnitř. Projdi pod nápisem do pasáže. V <strong>Artic Bakehouse</strong> si dej, na co máš chuť, a zaplať tím, co ti dal doručovatel.</p><p>Pak se podívej ke stropu. Kůň v zápisníku je skoro celý, chybí mu jen hlava. Ten nahoře ji má.</p><button data-do="ar">Zapnout kameru</button><p class="small">Povol kameru i pohyb. Zvuk si dej nahlas. Kdyby kamera nešla, kůň přijde i tak.</p>`,
  L:'E',m:19,
- after:`<p>Máš všech sedm písmen i sedm délek. Zbývá je srovnat.</p>`,
- fact:'Sochu Kůň vytvořil David Černý v roce 1999. Palác Lucerna postavil Václav Havel, dědeček pozdějšího prezidenta.'}];
+ after:`<p>Máš všech sedm písmen i sedm délek. A celého koně. Zbývá srovnat, co jsi naměřila.</p>`,
+ fact:'Sochu Kůň vytvořil David Černý v roce 1999. Palác Lucerna stavěl Vácslav Havel, dědeček pozdějšího prezidenta.'}];
+const PART=['','První kousek. Vypadá to jako provaz.','Dvě nohy. Ale proč míří nahoru?','A další dvě. Na tomhle se stát nedá.','Teď už je to jasné. Je to zvíře. A visí.','Krk. Jen na jeho konci něco chybí.','Někdo na něm sedí. A vůbec mu nevadí, že obráceně.','Je celý.'];
 const FIN={a:'DEPECHE',h:['Měřič řadí podle délky. Začni tou nejkratší.','Pořadí délek je 12, 19, 33, 47, 58, 71, 96. Začíná to D, E, P…','Řešení je DEPECHE.']};
 /* ---------- závěrečný vzkaz: tady se upravuje text pro mámu ---------- */
-const TELE=`<h2>Depeše doručena</h2><p>Mami,</p><p>tahle zpráva šla oklikou přes sedm míst a přes sto let. Adresátka se ale konečně našla.</p><p>Dům, který nestál, jsme našli spolu. Stojí všude, kam se jdeš podívat, i když to není po cestě. Díky, že ses vždycky dívala pořádně a že jsi to naučila i mě.</p><p>Teď si v klidu dojez, co sis koupila, pusť si písničku a nech to chvíli doznít.</p><p>Tvůj syn</p>`;
+const TELE=`<h2>Depeše doručena</h2><p>Maminko,</p><p>tahle zpráva šla oklikou přes sedm míst a přes sto let. Adresátka se ale konečně našla.</p><p>Dům, který nestál, jsme našli spolu. Stojí všude, kam se jdeš podívat, i když to není po cestě. Díky, že ses vždycky dívala pořádně a že jsi to naučila i mě.</p><p>Teď si v klidu dojez, co sis koupila, pusť si písničku a nech to chvíli doznít.</p><p>Tvůj syn</p>`;
 /* ---------- stav ---------- */
-const K='dum-ktery-nestal';let st={open:0,i:0,at:[],done:[],h:{},big:0,test:0,end:0},view='game';
+const K='dum-ktery-nestal-3';let st={open:0,i:0,at:[],done:[],sub:{},h:{},big:0,test:0,end:0},view='game';
 const load=()=>{try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const ext=(u,t)=>`<a class="btn q" target="_blank" rel="noopener" href="${u}">${t}</a>`;
-const songs=s=>{const q=encodeURIComponent('Depeche Mode '+s);return`<div class="row">${ext('https://open.spotify.com/search/'+q,'Spotify')}${ext('https://music.apple.com/cz/search?term='+q,'Apple Music')}${ext('https://www.youtube.com/results?search_query='+q,'YouTube')}</div>`};
+const YT={'World in My Eyes':'nhZdL4JlnxI','Policy of Truth':'M2VBmHOYpV8','Never Let Me Down Again':'snILjFUkk_A','Strangelove':'JIrm0dHbCDU','A Question of Time':'9pt7EWFF_T8','Personal Jesus':'u1xrNaTO1bI','Everything Counts':'1t-gK-9EIq4','Enjoy the Silence':'aGSKrC7dGcY'};
+const songs=s=>{const q=encodeURIComponent('Depeche Mode '+s),id=YT[s];return`<div class="songbox">${id?`<button data-do="yt" data-id="${id}">Pustit písničku tady</button>`:''}</div><p class="small">Kdyby nehrála: ${['Spotify','Apple Music','YouTube'].map((n,k)=>`<a target="_blank" rel="noopener" href="${['https://open.spotify.com/search/','https://music.apple.com/cz/search?term=','https://www.youtube.com/results?search_query='][k]+q}">${n}</a>`).join(' · ')}</p>`};
 const plan=()=>{const X=S.slice(1).map(s=>s.xy),c=Math.cos(50.085*Math.PI/180),xs=X.map(p=>p[0]*c),ys=X.map(p=>-p[1]),x0=Math.min(...xs),y0=Math.min(...ys),k=Math.min(440/(Math.max(...xs)-x0),250/(Math.max(...ys)-y0)),ox=(560-(Math.max(...xs)-x0)*k)/2;
  const P=X.map((p,i)=>[(xs[i]-x0)*k+ox,(ys[i]-y0)*k+30]),n=st.done.filter(i=>i>0).length;
  return `<svg class="plan" viewBox="0 0 560 310" role="img" aria-label="Náčrt trasy, hotovo ${n} ze 7 zastávek"><polyline class="l" style="opacity:.35" stroke-dasharray="4 7" points="${P.join(' ')}"/><polyline class="l" style="stroke-width:4" points="${P.slice(0,Math.max(n,1)).join(' ')}"/>${P.map((p,i)=>{const d=st.done.includes(i+1);return`<circle cx="${p[0]}" cy="${p[1]}" r="15" style="fill:${d?'currentColor':'var(--bg)'};stroke:currentColor;stroke-width:2.5"/><text x="${p[0]}" y="${p[1]+7}" text-anchor="middle" font-size="19" font-weight="700" style="fill:${d?'var(--bg)':'currentColor'}">${i+1}</text>`}).join('')}</svg>`};
+const horse=(n)=>`<div class="horse" data-n="${n}"><span>${n} ze 7</span></div><p class="small">${PART[n]} Otáčej prstem.</p>`;
 const letters=()=>`<div class="let">${S.map((s,i)=>s.L&&st.done.includes(i)?`<span><b>${s.L}</b>${s.m} sáhů</span>`:'').join('')}</div>`;
 const hints=(id,h)=>{const n=st.h[id]||0;return`${h.slice(0,n).map((x,k)=>`<p class="small"><strong>Nápověda ${k+1}:</strong> ${x}</p>`).join('')}${n<3?`<button class="q" data-do="hint" data-id="${id}">${['Chci postrčit','Chci větší nápovědu','Ukaž řešení'][n]}</button>`:''}`};
 const form=(num)=>`<form id="f"><label for="ans">Tvoje odpověď</label><input id="ans" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" ${num?'inputmode="numeric"':''}><p id="msg" role="status"></p><button>Ověřit</button></form>`;
@@ -178,57 +196,83 @@ const draw=(top=1)=>{save();if('speechSynthesis'in window)speechSynthesis.cancel
  const A=$('app'),i=st.i,s=S[i];$('menuB').textContent=view==='menu'?'Zpět do hry':'Zápisník';
  if(view==='menu'){$('where').textContent='Zápisník';
   A.innerHTML=`<h2>Co už víš</h2>${plan()}<h3>Písmena a délky</h3>${st.done.some(x=>x>0)?letters():'<p>Zatím žádné. První čeká na Staroměstském náměstí.</p>'}
-  <h3 style="margin-top:1.4em">Stránky</h3><div class="list">${S.map((x,k)=>st.test||k===0||st.done.includes(k-1)?`<button class="q" data-do="go" data-k="${k}">${x.n}: ${x.t}${st.done.includes(k)?' ✓':''}</button>`:'').join('')}${st.done.length===8||st.test?'<button class="q" data-do="go" data-k="8">Poslední stránka</button>':''}</div>
+  ${st.done.some(x=>x>0)?`<h3 style="margin-top:1.4em">Co se skládá na rubu</h3>${horse(st.done.filter(x=>x>0).length)}`:''}<h3 style="margin-top:1.4em">Stránky</h3><div class="list">${S.map((x,k)=>st.test||k===0||st.done.includes(k-1)?`<button class="q" data-do="go" data-k="${k}">${x.n}: ${x.t}${st.done.includes(k)?' ✓':''}</button>`:'').join('')}${st.done.length===8||st.test?'<button class="q" data-do="go" data-k="8">Poslední stránka</button>':''}</div>
   <h3 style="margin-top:1.4em">Nastavení</h3><div class="row"><button class="q" data-do="big">${st.big?'Menší písmo':'Větší písmo'}</button>${st.test||location.hash==='#test'?`<button class="q" data-do="test">${st.test?'Vypnout zkoušení':'Zapnout zkoušení'}</button>`:''}<button class="q" data-do="reset">Začít od začátku</button></div>
   <p class="small">Postup se ukládá v tomto telefonu.</p>
   <p class="small">Alois Vrána i pisatelka modrých poznámek jsou vymyšlení. Místa jsou skutečná, pověsti jsou v textu označené.</p>
-  <p class="small"><strong>Verze 2.0</strong> (24. 12. 2026): nová trasa přes Národní, Václavské náměstí a Lucernu; mluvící kůň přes kameru s tvým hlasem; plán do výlohy a kartička pro doručovatele; zkoušení jen přes odkaz s #test.</p><p class="small"><strong>Verze 1.0</strong> (20. 12. 2026): první hratelná verze.</p>`}
+  <p class="small"><strong>Verze 3.0</strong> (25. 12. 2026): nová trasa přes Spálenou 43 a Vodičkovu 4, šifry přímo ve skutečných průčelích, kůň se skládá po kouscích a v Lucerně zůstane viset v prostoru.</p><p class="small"><strong>Verze 2</strong> (24. a 25. 12. 2026): mluvící kůň, výloha, doručovatel, písničky přímo ve hře.</p><p class="small"><strong>Verze 1.0</strong> (20. 12. 2026): první hratelná verze.</p>`}
  else if(i===8){$('where').textContent='Poslední stránka';
   A.innerHTML=st.end?`<div class="tele">${TELE}</div><h3 style="margin-top:1.4em">Enjoy the Silence</h3>${songs('Enjoy the Silence')}<p class="old">A ten dům navíc? Vrána ho zakreslil jako schránku na zprávu, která se neměla ztratit. Na poslední stránce zápisníku je jeho jméno: <strong>U Ztracené depeše</strong>.</p><p class="small">Depeche a depeše jsou stejné slovo. Jen to jedno dorazilo z Francie přes Anglii a druhé trvalo trochu déle.</p>${plan()}`
-  :`<h2>Srovnej, co jsi naměřila</h2>${plan()}<p class="old">„Měřič neřadí věci podle toho, jak je našel. Řadí je podle délky, od nejkratší.“</p>${letters()}<p class="pen">Až to složíš, budeš se smát. Měla jsem to celou dobu napsané na tričku.</p><div class="box"><h3>Poslední heslo</h3>${form()}${hints('fin',FIN.h)}${tester(FIN.a)}</div>`}
- else{$('where').textContent=s.n;const done=st.done.includes(i),here=!s.way||done||st.test||st.at.includes(i);
+  :`<h2>Srovnej, co jsi naměřila</h2>${plan()}<p class="old">„Měřič neřadí věci podle toho, jak je našel. Řadí je podle délky, od nejkratší.“</p>${letters()}<p class="pen">Až to složíš, budeš se smát. Já to měla celou dobu napsané na tričku. A ty? Podívej se na svoje předloktí.</p><div class="box"><h3>Poslední heslo</h3>${form()}${hints('fin',FIN.h)}${tester(FIN.a)}</div>`}
+ else{$('where').textContent=s.n;const step=st.sub[i]||0,done=st.done.includes(i),here=!s.way||done||st.test||st.at.includes(i);
   A.innerHTML=`<h2>${s.t}</h2><p><em>${s.place}</em></p>`+
   (s.way&&!done?`<div class="box"><h3>Kudy tam</h3>${s.way}<div class="row">${ext('https://maps.apple.com/?dirflg=w&daddr='+encodeURIComponent(s.map),'Otevřít v Mapách')}${here?'':'<button data-do="here">Jsem na místě</button>'}</div></div>`:'')+
-  (here?`<div id="story">${s.story}</div>${read}<div class="box">${typeof s.task==='function'?s.task():s.task}${done?(s.show?`<p><strong>Vyluštěno: ${s.show}</strong></p>`:'<p><strong>Kůň promluvil.</strong></p>'):s.ar?(st.test?'<p class="small"><button class="q" data-do="skipar">Zkoušení: přeskočit koně</button></p>':''):form(s.num)+hints(i,s.h)+tester(s.a)}</div>`:plan())+
-  (done?`<div id="after">${s.L?`<div class="stamp"><strong>${s.L}</strong><span>Získáváš písmeno<br>a délku <b>${s.m} sáhů</b></span></div>`:''}${s.after}${s.fact?`<p class="small"><strong>Jak to bylo doopravdy:</strong> ${s.fact}</p>`:''}${s.song?`<h3>Písnička k téhle stránce: ${s.song}</h3>${songs(s.song)}`:''}<button data-do="next">${i===7?'Na poslední stránku':'Otočit stránku'}</button></div>`:'')}
+  (here?`<div id="story">${s.story}</div>${read}<div class="box">${s.steps&&!done&&step<s.steps.length?s.steps.slice(0,step).map(x=>`<p><strong>Vyluštěno: ${x.show}</strong></p>`).join('')+s.steps[step].t()+form()+hints(i+'-'+step,s.steps[step].h)+tester(s.steps[step].a):`${s.steps?s.steps.map(x=>`<p><strong>Vyluštěno: ${x.show}</strong></p>`).join(''):''}${typeof s.task==='function'?s.task():s.task}${done?(s.show?`<p><strong>Vyluštěno: ${s.show}</strong></p>`:'<p><strong>Kůň promluvil.</strong> Můžeš si ho pustit znovu.</p>'):s.ar?(st.test?'<p class="small"><button class="q" data-do="skipar">Zkoušení: přeskočit koně</button></p>':''):form(s.num)+hints(i,s.h)+tester([].concat(s.a)[0])}`}</div>`:plan())+
+  (done?`<div id="after">${s.L?`<div class="stamp"><strong>${s.L}</strong><span>Získáváš písmeno<br>a délku <b>${s.m} sáhů</b></span></div>`:''}${s.after}${i?horse(i):''}${s.fact?`<p class="small"><strong>Jak to bylo doopravdy:</strong> ${s.fact}</p>`:''}${s.song?`<h3>Písnička k téhle stránce: ${s.song}</h3>${songs(s.song)}`:''}<button data-do="next">${i===7?'Na poslední stránku':'Otočit stránku'}</button></div>`:'')}
  if(st.open&&view==='game'&&S[st.i]&&S[st.i].ar&&(st.at.includes(st.i)||st.test))AR.preload();
+ const hz=document.querySelector('.horse');if(hz)VIEW.mount(hz,+hz.dataset.n);
  if(top===1)scrollTo(0,0);else if(top==='after')$('after')?.scrollIntoView({block:'start'})};
 const add=(a,x)=>{if(!a.includes(x))a.push(x)};
 /* ---------- mluvící kůň ---------- */
-const SUB=[[0,2.41,'Neptej se, jak dlouho tu takhle visím.'],[2.91,4.31,'Krev mi stekla do hlavy,'],[4.73,7.93,'ale aspoň vidím, že ses dostala až sem.'],[8.28,9.45,'Gratuluju, mami.'],[9.92,15.29,'A teď mi prosím tě otoč ten telefon, ať se na to nemusím dívat vzhůru nohama.']],END=15.4;
-const AR={p:null,
- preload(){if(this.p)return this.p;
+const SUB=[[0,2.41,'Neptej se, jak dlouho tu takhle visím.'],[2.91,4.31,'Krev mi stekla do hlavy,'],[4.73,7.93,'ale aspoň vidím, že ses dostala až sem.'],[8.28,9.45,'Gratuluju, maminko.'],[9.92,15.29,'A teď mi prosím tě otoč ten telefon, ať se na to nemusím dívat vzhůru nohama.']],END=15.4;
+const smooth=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
+const KUN={p:null,
+ load(){if(this.p)return this.p;
   const three=window.THREE?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement('script');e.src='three.min.js';e.onload=ok;e.onerror=no;document.head.appendChild(e)});
-  const bin=fetch('kun.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});
-  const snd=fetch('kun_hlas.mp3').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{this.au=new Audio(URL.createObjectURL(b));this.au.preload='auto'});
-  this.p=Promise.all([three,bin,snd]).then(([,buf])=>{this.buf=buf});this.p.catch(()=>{this.p=null});return this.p},
- build(){if(this.ok)return;const T=THREE,b=this.buf,h=new DataView(b),nv=h.getUint32(0,1),nf=h.getUint32(4,1),f=i=>h.getFloat32(8+i*4,1);
-  const q=new Uint16Array(b,32,nv*3),pos=new Float32Array(nv*3);for(let i=0;i<nv*3;i++)pos[i]=f(i%3)+q[i]*f(3+i%3);
-  let o=32+nv*9;o+=(4-(nv*3)%4)%4;const g=new T.BufferGeometry();
-  g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('normal',new T.BufferAttribute(new Int8Array(b,32+nv*6,nv*3),3,true));g.setIndex(new T.BufferAttribute(new Uint16Array(b,o,nf*3),1));
+  this.p=Promise.all([three,fetch('kun_dily.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})]).then(([,b])=>this.build(b));this.p.catch(()=>{this.p=null});return this.p},
+ build(b){const T=THREE,h=new DataView(b),nv=h.getUint32(0,1),nf=h.getUint32(4,1),f=i=>h.getFloat32(8+i*4,1),cnt=[0,1,2,3,4,5,6].map(i=>h.getUint32(32+i*4,1)),O=60;
+  const q=new Uint16Array(b,O,nv*3),pos=new Float32Array(nv*3);for(let i=0;i<nv*3;i++)pos[i]=f(i%3)+q[i]*f(3+i%3);
+  let o=O+nv*9;o+=(4-o%4)%4;const g=new T.BufferGeometry(),ix=new Uint16Array(b,o,nf*3);
+  g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('normal',new T.BufferAttribute(new Int8Array(b.slice(O+nv*6,O+nv*9)),3,true));g.setIndex(new T.BufferAttribute(ix,1));
   g.rotateX(-Math.PI/2);g.computeBoundingBox();const bb=g.boundingBox;g.translate(-(bb.min.x+bb.max.x)/2,-bb.max.y,-(bb.min.z+bb.max.z)/2);
   this.H=bb.max.y-bb.min.y;this.Lx=bb.max.x-bb.min.x;
-  this.R=new T.WebGLRenderer({canvas:$('gl'),alpha:true,antialias:true});this.R.setPixelRatio(Math.min(devicePixelRatio,2));this.R.outputEncoding=T.sRGBEncoding;
-  this.sc=new T.Scene();this.sc.add(new T.HemisphereLight(0xfff1e0,0x2a1610,1.15));const L=new T.DirectionalLight(0xffffff,1.5);L.position.set(2,3,4);this.sc.add(L);
-  this.grp=new T.Group();this.grp.add(new T.Mesh(g,new T.MeshStandardMaterial({color:0x4a2f20,roughness:.45,metalness:.45})));this.sc.add(this.grp);
-  this.cam=new T.PerspectiveCamera(40,1,10,1e6);this.ok=1;this.size();addEventListener('resize',()=>this.size())},
- size(){if(!this.ok)return;const w=innerWidth,hh=innerHeight,a=w/hh,t=Math.tan(20*Math.PI/180),d=Math.max(this.H*1.6,this.Lx*1.35/a)/(2*t);
-  this.R.setSize(w,hh,false);this.cam.aspect=a;this.cam.position.set(0,-this.H*.5,d);this.cam.lookAt(0,-this.H*.5,0);this.cam.updateProjectionMatrix()},
- open(){const ar=$('ar');ar.hidden=false;ar.className='';$('arEnd').hidden=true;$('sub').textContent='';$('arGo').hidden=true;$('arMsg').textContent='Načítám koně…';this.t0=null;this.played=0;
-  const md=navigator.mediaDevices;(md&&md.getUserMedia?md.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false}):Promise.reject()).then(s=>{this.st=s;$('cam').srcObject=s;$('cam').play().catch(()=>{})}).catch(()=>ar.classList.add('nocam'));
-  this.preload().then(()=>{try{this.build()}catch(e){this.ok=0}$('arMsg').textContent='Namiř telefon na koně u stropu.';$('arGo').hidden=false;this.loop()}).catch(()=>{$('arMsg').textContent='Koně se nepodařilo načíst. Zkontroluj internet a zkus to znovu.'})},
- talk(){const a=this.au;$('arGo').hidden=true;a.currentTime=0;a.play().then(()=>{this.played=1}).catch(()=>{$('arGo').hidden=false;$('arGo').textContent='Klepni ještě jednou'})},
- close(){$('ar').hidden=true;cancelAnimationFrame(this.raf);try{this.au.pause()}catch(e){}if(this.st)this.st.getTracks().forEach(t=>t.stop());this.st=null},
- loop(){const now=performance.now()/1e3,a=this.au,at=this.played?a.currentTime:-1,G=this.grp;
-  let ry=-.45+.22*Math.sin(now*.35),rz=.045*Math.sin(now*1.25),y=0,sy=1;
+  this.u={uNod:{value:0},uTurn:{value:0},uTail:{value:0}};this.mats=[];this.box=[];const P=g.attributes.position;let s=0;
+  cnt.forEach((n,k)=>{g.addGroup(s*3,n*3,k);const B=new T.Box3(),v=new T.Vector3();for(let i=s*3;i<(s+n)*3;i++)B.expandByPoint(v.fromBufferAttribute(P,ix[i]));this.box.push(B);s+=n;
+   const m=new T.MeshStandardMaterial({color:0x5a3a28,roughness:.45,metalness:.4,side:T.DoubleSide});
+   m.onBeforeCompile=S=>{Object.assign(S.uniforms,this.u);S.vertexShader='uniform float uNod,uTurn,uTail;\n'+S.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+    if(position.x>330.){float w=1.-smoothstep(-3700.,-2650.,position.y);float a=uNod*w;vec2 p=transformed.xy-vec2(968.,-2650.);transformed.xy=vec2(968.,-2650.)+vec2(p.x*cos(a)-p.y*sin(a),p.x*sin(a)+p.y*cos(a));
+     float t=uTurn*w;vec2 r=transformed.xz-vec2(968.,-75.);transformed.xz=vec2(968.,-75.)+vec2(r.x*cos(t)-r.y*sin(t),r.x*sin(t)+r.y*cos(t));}
+    if(position.x<-950.){float w=1.-smoothstep(-4300.,-2550.,position.y);float a=uTail*w;vec2 p=transformed.xy-vec2(-1230.,-2550.);transformed.xy=vec2(-1230.,-2550.)+vec2(p.x*cos(a)-p.y*sin(a),p.x*sin(a)+p.y*cos(a));}`)};
+   this.mats.push(m)});
+  this.cv=document.createElement('canvas');this.R=new T.WebGLRenderer({canvas:this.cv,alpha:true,antialias:true});this.R.setPixelRatio(Math.min(devicePixelRatio,2));this.R.outputEncoding=T.sRGBEncoding;
+  this.sc=new T.Scene();this.sc.add(new T.HemisphereLight(0xfff1e0,0x2a1610,1.15));const L=new T.DirectionalLight(0xffffff,1.6);L.position.set(2,3,4);this.sc.add(L);
+  this.grp=new T.Group();this.mesh=new T.Mesh(g,this.mats);this.mesh.frustumCulled=false;this.grp.add(this.mesh);this.sc.add(this.grp);this.cam=new T.PerspectiveCamera(40,1,10,1e6)},
+ parts(n,fresh,now){this.mats.forEach((m,k)=>{m.visible=k<n;const e=k===fresh?.25+.25*Math.sin(now*3):0;m.emissive.setRGB(e,e*.45,e*.2)})}};
+/* otáčecí kůň v zápisníku */
+const VIEW={mount(el,n){this.el=el;this.n=n;this.ry=-.5;this.v=.35;let x=null;
+  el.onpointerdown=e=>{x=e.clientX;el.setPointerCapture(e.pointerId)};el.onpointermove=e=>{if(x===null)return;this.ry+=(e.clientX-x)*.012;this.v=0;x=e.clientX};el.onpointerup=el.onpointercancel=()=>{x=null};
+  KUN.load().then(()=>{if(this.el!==el||!el.isConnected)return;el.prepend(KUN.cv);const B=new THREE.Box3();for(let k=0;k<n;k++)B.union(KUN.box[k]);this.c=B.getCenter(new THREE.Vector3());this.s=B.getSize(new THREE.Vector3());cancelAnimationFrame(this.raf);this.t=performance.now()/1e3;this.loop()}).catch(()=>{el.nextElementSibling?.remove();el.remove()})},
+ loop(){if(!this.el.isConnected||!$('ar').hidden)return;const k=KUN,now=performance.now()/1e3,w=this.el.clientWidth,h=this.el.clientHeight,a=w/h,t=Math.tan(17.5*Math.PI/180);
+  this.ry+=this.v*Math.min(.1,now-this.t);this.t=now;k.parts(this.n,this.n-1,now);k.u.uNod.value=.05*Math.sin(now*1.1);k.u.uTurn.value=0;k.u.uTail.value=.1*Math.sin(now*1.4);
+  const r=Math.hypot(this.s.x,this.s.z),d=Math.max(this.s.y*1.25,r*1.12/a)/(2*t)+r/2;k.R.setSize(w,h,false);k.cam.fov=35;k.cam.aspect=a;k.cam.position.set(0,0,d);k.cam.quaternion.identity();k.cam.updateProjectionMatrix();
+  k.mesh.position.set(-this.c.x,-this.c.y,-this.c.z);k.grp.position.set(0,0,0);k.grp.scale.set(1,1,1);k.grp.rotation.set(.08,this.ry,0);k.R.render(k.sc,k.cam);this.raf=requestAnimationFrame(()=>this.loop())}};
+/* kůň přes kameru: před klepnutím drží na obrazovce, po klepnutí zůstane viset v prostoru */
+const AR={p:null,
+ preload(){if(this.p)return this.p;
+  const snd=fetch('kun_hlas.mp3').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{this.au=new Audio(URL.createObjectURL(b));this.au.preload='auto'});
+  this.p=Promise.all([snd,KUN.load().catch(()=>{})]);this.p.catch(()=>{this.p=null});return this.p},
+ size(){if(!KUN.R||$('ar').hidden)return;const k=KUN,w=innerWidth,h=innerHeight,a=w/h,t=Math.tan(30*Math.PI/180);this.d=Math.max(k.H*1.5,k.Lx*1.3/a)/(2*t);k.R.setSize(w,h,false);k.cam.fov=60;k.cam.aspect=a;k.cam.position.set(0,-k.H*.5,this.d);k.cam.quaternion.identity();k.cam.updateProjectionMatrix()},
+ turn(e){if(e.alpha==null||!window.THREE)return;const T=THREE,r=Math.PI/180;this.q=new T.Quaternion().setFromEuler(new T.Euler(e.beta*r,e.alpha*r,-e.gamma*r,'YXZ')).multiply(new T.Quaternion(-Math.SQRT1_2,0,0,Math.SQRT1_2)).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-(screen.orientation?.angle||0)*r))},
+ open(){const ar=$('ar');ar.hidden=false;ar.className='';$('arEnd').hidden=true;$('sub').textContent='';$('arGo').hidden=true;$('arGo').textContent='Klepni, ať promluví';$('arMsg').textContent='Načítám koně…';this.played=0;this.q=this.q0=null;cancelAnimationFrame(this.raf);
+  const D=window.DeviceOrientationEvent,on=()=>{this.h=this.h||(e=>this.turn(e));addEventListener('deviceorientation',this.h)};
+  let perm=Promise.resolve();try{if(D&&D.requestPermission)perm=D.requestPermission().then(r=>{if(r==='granted')on()}).catch(()=>{});else if(D)on()}catch(e){}
+  const md=navigator.mediaDevices;perm.then(()=>md&&md.getUserMedia?md.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false}):Promise.reject()).then(s=>{if(ar.hidden){s.getTracks().forEach(t=>t.stop());return}this.st=s;$('cam').srcObject=s;$('cam').play().catch(()=>{})}).catch(()=>ar.classList.add('nocam'));
+  this.preload().then(()=>{if(ar.hidden)return;if(KUN.R){$('stage').prepend(KUN.cv);KUN.cv.style.cssText='position:absolute;inset:0;width:100%;height:100%';KUN.mesh.position.set(0,0,0);this.size()}$('arMsg').textContent='Nasaď ho na koně u stropu a klepni.';$('arGo').hidden=false;this.loop()}).catch(()=>{$('arMsg').textContent='Koně se nepodařilo načíst. Zkontroluj internet a zkus to znovu.'})},
+ talk(){const a=this.au;$('arGo').hidden=true;a.currentTime=0;a.play().then(()=>{this.played=1;$('arMsg').textContent='';this.q0=this.q?this.q.clone().invert():null}).catch(()=>{$('arGo').hidden=false;$('arGo').textContent='Klepni ještě jednou'})},
+ close(){$('ar').hidden=true;cancelAnimationFrame(this.raf);removeEventListener('deviceorientation',this.h);try{this.au.pause()}catch(e){}if(this.st)this.st.getTracks().forEach(t=>t.stop());this.st=null;if(KUN.cv)KUN.cv.style.cssText=''},
+ loop(){const now=performance.now()/1e3,at=this.played?this.au.currentTime:-1,k=KUN,flip=$('ar').classList.contains('flip');
+  let ry=-.45+.2*Math.sin(now*.35),rz=.04*Math.sin(now*1.25),nod=.04*Math.sin(now*.9),tn=0,y=0;
   if(at>=0){const seg=SUB.find(s=>at>=s[0]&&at<=s[1]);$('sub').textContent=seg?seg[2]:'';
-   if(seg){const p=.5+.5*Math.sin(at*27)*Math.sin(at*6.7);y=-.012*this.H*p;sy=1+.025*p}
-   if(at<2.4)ry+=.14*Math.sin(at*9)*Math.min(1,at);
-   const sp=Math.min(1,Math.max(0,(at-8.1)/1.5));ry+=Math.PI*2*sp*sp*(3-2*sp);
-   if((a.ended||at>=END)&&!$('ar').classList.contains('flip')){$('ar').classList.add('flip');$('arEnd').hidden=false}}
-  if(G){G.rotation.set(0,ry,rz);G.position.y=y;G.scale.set(1,sy,1);this.R.render(this.sc,this.cam)}
+   if(seg){const p=.5+.5*Math.sin(at*21)*Math.sin(at*6.7);nod+=.2*p;y=-.006*(k.H||0)*p}
+   if(at<2.4)tn=.45*Math.sin(at*7)*smooth(at*2)*smooth((2.4-at)*2);
+   const sp=smooth((at-8.1)/1.5);ry+=Math.PI*2*sp;
+   if((this.au.ended||at>=END)&&!flip){$('ar').classList.add('flip');$('arEnd').hidden=false;this.q0=null;$('arMsg').textContent=''}}
+  if(k.R){const has=at>=0||st.done.includes(7);k.parts(has?7:6,at>=0&&at<2.5?6:-1,now);k.u.uNod.value=nod;k.u.uTurn.value=tn;k.u.uTail.value=.14*Math.sin(now*1.7);
+   if(this.q0&&this.q){k.cam.quaternion.slerp(this.q0.clone().multiply(this.q),.5);const f=new THREE.Vector3(0,0,-1).applyQuaternion(k.cam.quaternion);$('arMsg').textContent=f.z>-.85?'Kůň visí tam, kde byl. Vrať se k němu telefonem.':''}else k.cam.quaternion.slerp(new THREE.Quaternion(),.12);
+   k.grp.rotation.set(0,ry,rz);k.grp.position.set(0,y,0);k.R.render(k.sc,k.cam)}
   this.raf=requestAnimationFrame(()=>this.loop())}};
-$('arGo').onclick=()=>AR.talk();$('arX').onclick=()=>AR.close();
+addEventListener('resize',()=>AR.size());
+$('arGo').onclick=()=>AR.talk();$('arX').onclick=()=>{AR.close();draw(0)};
 $('arDone').onclick=()=>{AR.close();add(st.done,st.i);draw('after')};
 
 const boot=d=>{const o=d&&d.st||load();if(o)st={...st,...o};draw(0)};
@@ -239,19 +283,22 @@ $('app').addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!
  if(d.do==='hint'){const v=$('ans').value;st.h[d.id]=(st.h[d.id]||0)+1;draw(0);$('ans').value=v}
  if(d.do==='fill')$('ans').value=d.a;
  if(d.do==='ar')AR.open();
+ if(d.do==='yt'){const f=document.createElement('iframe');f.className='yt';f.src='https://www.youtube-nocookie.com/embed/'+d.id+'?autoplay=1&playsinline=1&rel=0';f.allow='autoplay; encrypted-media; fullscreen';f.title='Písnička';b.parentNode.replaceChild(f,b)}
  if(d.do==='skipar'){add(st.done,st.i);draw('after')}
  if(d.do==='next'){st.i=st.i+1;draw()}
  if(d.do==='go'){st.i=+d.k;view='game';draw()}
  if(d.do==='big'){st.big=st.big?0:1;draw(0)}
  if(d.do==='test'){st.test=st.test?0:1;draw(0)}
- if(d.do==='reset'){if(b.dataset.sure){st={open:0,i:0,at:[],done:[],h:{},big:st.big,test:0,end:0};view='game';draw()}else{b.dataset.sure=1;b.textContent='Opravdu smazat postup?'}}
+ if(d.do==='reset'){if(b.dataset.sure){st={open:0,i:0,at:[],done:[],sub:{},h:{},big:st.big,test:0,end:0};view='game';draw()}else{b.dataset.sure=1;b.textContent='Opravdu smazat postup?'}}
  if(d.do==='read'){if(!('speechSynthesis'in window)){b.textContent='Tady předčítání nejde';return}
   if(speechSynthesis.speaking){speechSynthesis.cancel();b.textContent='Přečíst nahlas';return}
   const u=new SpeechSynthesisUtterance($('story').innerText);u.lang='cs-CZ';u.rate=.95;u.onend=()=>b.textContent='Přečíst nahlas';speechSynthesis.speak(u);b.textContent='Zastavit čtení'}
 });
-$('app').addEventListener('submit',e=>{e.preventDefault();const v=norm($('ans').value),i=st.i,ok=v===(i===8?FIN.a:S[i].a);
+$('app').addEventListener('submit',e=>{e.preventDefault();const v=norm($('ans').value),i=st.i,s=S[i],stp=i<8&&s.steps&&!st.done.includes(i)&&(st.sub[i]||0)<s.steps.length?s.steps[st.sub[i]||0]:null,src=i===8?FIN:stp||s,ok=[].concat(src.a).includes(v);
  if(!v){$('msg').textContent='Nejdřív něco napiš.';return}
+ if(!ok&&src.near&&src.near[v]){$('msg').textContent=src.near[v];return}
  if(!ok){$('msg').textContent='To ještě není ono. Zkus to znovu, nikam nespěcháš.';return}
+ if(stp){st.sub[i]=(st.sub[i]||0)+1;draw(0);document.querySelector('#app .box:last-of-type')?.scrollIntoView({block:'start'});return}
  if(i===8){st.end=1;draw()}else{add(st.done,i);draw('after')}});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({st}));
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
