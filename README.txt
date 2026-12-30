@@ -1,18 +1,41 @@
-DŮM, KTERÝ NESTÁL – verze 3.0 (25. 12. 2026)
+DŮM, KTERÝ NESTÁL – verze 8.0 (30. 12. 2026)
 
 Nahrání na GitHub Pages
 1. V repozitáři: Add file > Upload files. Nahraj všechny soubory z této složky, stejné názvy se přepíšou. Commit.
 2. Starý soubor kun.bin už není potřeba, můžeš ho smazat.
-3. Za minutu až dvě obnov stránku. V Zápisníku dole musí být "Verze 3.0".
+3. Za minutu až dvě obnov stránku. V Zápisníku dole musí být "Verze 8.0".
 
 Odkazy
 - Pro mámu:     https://xmaceska.github.io/dum-ktery-nest-l/
 - Pro zkoušení: https://xmaceska.github.io/dum-ktery-nest-l/#test
   (Zápisník > Zapnout zkoušení: odemkne stránky a vyplní řešení)
 
-K tisku (zvlášť): Vyloha_A5_plan_v3.0.pdf, Karta_Vojta_A6_v3.0.pdf. Starší verze nepoužívej, šifry se změnily.
+K tisku (zvlášť, platí i pro verzi 8.0): Vyloha_A5_plan_v3.0.pdf, Karta_Vojta_A6_v3.0.pdf. Starší verze nepoužívej, šifry se změnily.
+
+Změny ve verzi 8.0
+- Dvě nová zastavení cestou a jedna fotka do zápisníku. Podrobnosti jsou ve hře přes #test.
+
+Změny ve verzi 7.1
+- Drobná úprava textů.
+
+Změny ve verzi 7.0
+- Nový konec, delší trasa a jeden předmět navíc. Podrobnosti jsou ve hře přes #test, ať se tu nic neprozradí.
+- Stačí nahrát index.html, ostatní soubory se od verze 3.0 nezměnily.
+
+Změny ve verzi 6.0
+- 6. zastávka: doručovatel vydá zásilku až po osobní otázce.
+
+Změny ve verzi 5.0
+- 2. zastávka: místo Karlova mostu Židovská radnice, hodiny jdoucí pozpátku.
+- Zmínky cestou: dům U Minuty a Národní 7.
+
+Změny ve verzi 4.0
+- Jasnější příběh v prologu, u Spálené, v Lucerně a na poslední stránce. Šifry a tisk beze změny.
+
+Změny ve verzi 3.1
+- Přesné místo výlohy: Národní 25, palác Metro.
 
 Změny ve verzi 3.0
-- Trasa: Staroměstské nám. > Karlův most > výloha na Národní > Spálená 43 > Vodičkova 4 a radnice > Václavské nám. 17 > Lucerna.
+- Trasa: Staroměstské nám. > Karlův most > výloha Národní 25 > Spálená 43 > Vodičkova 4 a radnice > Václavské nám. 17 > Lucerna.
 - Šifry v průčelích Spálené 43, Vodičkovy 4 a Lucerny podle skutečného zaměření.
 - Kůň se skládá po kouscích, hlavu dostane až v Lucerně. Po klepnutí zůstane viset v prostoru, hýbe hlavou a ocasem.
