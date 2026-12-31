@@ -1,16 +1,34 @@
-DŮM, KTERÝ NESTÁL – verze 8.4 (30. 12. 2026)
+DŮM, KTERÝ NESTÁL – verze 10.0 (31. 12. 2026)
 
 Nahrání na GitHub Pages
 1. V repozitáři: Add file > Upload files. Nahraj všechny soubory z této složky, stejné názvy se přepíšou. Commit.
 2. Starý soubor kun.bin už není potřeba, můžeš ho smazat.
-3. Za minutu až dvě obnov stránku. V Zápisníku dole musí být "Verze 8.4".
+3. Za minutu až dvě obnov stránku. V Zápisníku dole musí být "Verze 10.0".
 
 Odkazy
 - Pro mámu:     https://xmaceska.github.io/dum-ktery-nest-l/
 - Pro zkoušení: https://xmaceska.github.io/dum-ktery-nest-l/#test
   (Zápisník > Zapnout zkoušení: odemkne stránky a vyplní řešení)
 
-K tisku (zvlášť, platí i pro verzi 8.4): Vyloha_A5_plan_v3.0.pdf, Karta_Vojta_A6_v3.0.pdf. Starší verze nepoužívej, šifry se změnily.
+K tisku (zvlášť, platí i pro verzi 10.0): Vyloha_A5_plan_v3.0.pdf, Karta_Vojta_A6_v3.0.pdf. Starší verze nepoužívej, šifry se změnily.
+
+Změny ve verzi 10.0
+- Úpravy textů.
+
+Změny ve verzi 9.1
+- Oprava textů v prologu.
+
+Změny ve verzi 9.0
+- Nové rozuzlení na poslední stránce.
+
+Změny ve verzi 8.8
+- Drobné doplnění textů.
+
+Změny ve verzi 8.7
+- Drobná úprava závěru.
+
+Změny ve verzi 8.5
+- Drobné doplnění textů.
 
 Změny ve verzi 8.4
 - 7. zastávka: jde projít i bez kamery.
